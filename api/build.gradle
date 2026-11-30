@@ -1,25 +1,28 @@
 buildscript {
-    repositories {
-        mavenLocal()
-        mavenCentral()
-        maven {
-            url = "https://jcenter.bintray.com/"
-        }
-        maven {
-            name = "forge"
-            url = "https://files.minecraftforge.net/maven"
-        }
-        maven {
-            name = "sonatype"
-            url = "https://oss.sonatype.org/content/repositories/snapshots/"
-        }
-    }
+  repositories {
+    mavenLocal()
+    mavenCentral()
+    gradlePluginPortal()
 
-    dependencies {
-        classpath('com.anatawa12.forge:ForgeGradle:1.2-1.1.+') {
-            changing = true
-        }
+    maven {
+      url = "https://jcenter.bintray.com/"
     }
+    maven {
+      name = "forge"
+      url = "https://files.minecraftforge.net/maven"
+    }
+    maven {
+      name = "sonatype"
+      url = "https://oss.sonatype.org/content/repositories/snapshots/"
+    }
+  }
+
+  dependencies {
+    classpath('com.anatawa12.forge:ForgeGradle:1.2-1.1.+') {
+      changing = true
+    }
+    classpath 'com.diffplug.spotless:spotless-plugin-gradle:6.13.0'
+  }
 }
 
 apply plugin: 'java'
@@ -27,87 +30,39 @@ apply plugin: 'idea'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
 apply plugin: 'forge'
+apply plugin: 'com.diffplug.spotless'
 
 version = "${project.version}"
 group = "net.manametal.oapi.api"
 archivesBaseName = "M3OpenAPI-API"
 
 minecraft {
-    version = "1.7.10-10.13.4.1614-1.7.10"
-    runDir = "minecraft"
-}
-
-repositories {
-    mavenLocal()
-    mavenCentral()
-
-    maven {
-        url = "https://jcenter.bintray.com/"
-    }
-
-    maven {
-        name = "forge"
-        url = "https://files.minecraftforge.net/maven"
-    }
-
-    maven {
-        name = "sonatype"
-        url = "https://oss.sonatype.org/content/repositories/snapshots/"
-    }
-
-    maven {
-        name "kTT MavenReleases"
-        url "https://maven.kessokuteatime.work/releases"
-    }
-
-    maven {
-        name "kTT MavenSnapshots"
-        url "https://maven.kessokuteatime.work/snapshots"
-    }
-
-    maven {
-        name "Curse Maven"
-        url "https://cursemaven.com"
-    }
-
-    maven {
-        name "Modrinth Maven"
-        url "https://api.modrinth.com/maven"
-    }
-}
-
-dependencies {
-    implementation libs.ppc
-    implementation libs.pineappletag
-}
-
-java {
+  version = "1.7.10-10.13.4.1614-1.7.10"
+  runDir = "minecraft"
 }
 
 jar {
-    from file("./LICENSE")
+  from file("./LICENSE")
 }
 
-/*
-processResources {
-    inputs.property "modversion", project.version
-    inputs.property "mcversion", project.minecraft.version
-    inputs.property "moddescription", project.modDescription
-    inputs.property "modname", project.modName
-    inputs.property "modid", project.modId
+spotless {
+  java {
+    target 'src/main/java/net/manametal/oapi/api/**/*.java'
 
-    filesMatching("mcmod.info") {
-        expand  'modversion': project.version,
-                'mcversion': project.minecraft.version,
-                'moddescription': project.modDescription,
-                'modname': project.modName,
-                'modid': project.modId
-    }
-}*/
+    licenseHeader '''\
+// SPDX-License-Identifier: Non-AI MPL-2.0
+/* This Source Code Form is subject to the terms of the (Non AI)
+ * Mozilla Public License, v. 2.0. If a copy of the MPL was not
+ * distributed with this file, You can obtain one at
+ * https://github.com/non-ai-licenses/non-ai-licenses/blob/main/NON-AI-MPL-2.0/.
+ */
+'''
+  }
+}
 
 sourceCompatibility = targetCompatibility = "1.8"
 
 tasks.withType(Jar).configureEach {
-    compileJava.options.encoding = 'UTF-8'
-    compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
+  compileJava.options.encoding = 'UTF-8'
+  compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
 }

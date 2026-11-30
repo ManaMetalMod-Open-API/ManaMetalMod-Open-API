@@ -1,31 +1,27 @@
+// SPDX-License-Identifier: Non-AI MPL-2.0
+/* This Source Code Form is subject to the terms of the (Non AI)
+ * Mozilla Public License, v. 2.0. If a copy of the MPL was not
+ * distributed with this file, You can obtain one at
+ * https://github.com/non-ai-licenses/non-ai-licenses/blob/main/NON-AI-MPL-2.0/.
+ */
 package net.manametal.oapi.api.api;
 
-import club.someoneice.togocup.tags.Ingredient;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
 
-import javax.annotation.Nullable;
+import java.util.Collection;
 
-
+/**
+ * @author Amaruq Illaujaq
+ */
 public interface IM3Recipe {
   /**
-   * 参与合成的物品组。
+   * 合成输入物品。输入长度取决于食谱需求。
    */
-  ImmutableList<Ingredient> getInputs();
+  ImmutableList<Collection<ItemStack>> getInputs();
 
   /**
-   * 合成输出物品。
+   * 合成输出物品。输入长度取决于食谱需求，通常只需要输入一件物品。
    */
   ImmutableList<ItemStack> getOutputs();
-
-  class IRecipeType {
-    private final ResourceLocation tileEntity;
-    private final String name;
-
-    public IRecipeType(@Nullable ResourceLocation tileEntity, String name) {
-      this.tileEntity = tileEntity;
-      this.name = name;
-    }
-  }
 }
