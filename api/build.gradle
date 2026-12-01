@@ -66,3 +66,15 @@ tasks.withType(Jar).configureEach {
   compileJava.options.encoding = 'UTF-8'
   compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
 }
+
+publishing {
+  publications {
+    jitpack(MavenPublication) {
+      groupId = 'net.manametal.oapi.api'
+      artifactId = 'manametal-openapi'
+      version = "${project.version}"
+
+      from components.java
+    }
+  }
+}
