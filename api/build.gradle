@@ -75,6 +75,14 @@ publishing {
       version = "${project.version}"
 
       from components.java
+      pom.withXml {
+        def deps = asNode().dependencies?.get(0)
+        deps?.dependency?.findAll {
+          it.artifactId?.text() == 'forgeSrc'
+        }?.each {
+          deps.remove(it)
+        }
+      }
     }
   }
 }
