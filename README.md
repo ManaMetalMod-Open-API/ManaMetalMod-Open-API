@@ -1,9 +1,10 @@
 ManaMetalMod Open API (M3OAPI)
 <img align="left" alt="Logo" src="img/icon.png" width="100" height="100">
 ---
-![](https://img.shields.io/badge/Language-Java-orange?logo=CoffeeScript)
-![](https://img.shields.io/badge/License-(Non--AI)%20MPL%20v2.0-red)
-![](https://img.shields.io/badge/ManaMetalMod-8.0.0-blue)
+[![](https://img.shields.io/badge/Java-8-orange?logo=CoffeeScript)](https://adoptium.net/zh-CN/temurin/releases?version=8)
+[![](https://img.shields.io/badge/License-(Non--AI)%20MPL%20v2.0-red)](./LICENSE.txt)
+[![](https://img.shields.io/badge/ManaMetalMod-8.0.0-blue)](https://mcmod.cn/class/1111/)
+[![](https://www.jitpack.io/v/ManaMetalMod-Open-API/ManaMetalMod-Open-API.svg)](https://www.jitpack.io/#ManaMetalMod-Open-API/ManaMetalMod-Open-API)
 
 ## 项目
 

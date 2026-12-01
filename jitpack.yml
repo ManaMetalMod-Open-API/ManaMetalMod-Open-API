@@ -6,4 +6,5 @@ before_install:
   - ./gradlew :api:setupCIWorkspace
 
 install:
-  - ./gradlew :api:publishToMavenLocal
+  - echo "Running a custom install command"
+  - ./gradlew clean build publishToMavenLocal -x test
