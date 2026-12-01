@@ -1,0 +1,34 @@
+name: Java CI with Gradle
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout api repo
+        uses: actions/checkout@v4
+        with:
+          path: .
+
+      - name: Checkout core repo
+        uses: actions/checkout@v4
+        with:
+          repository: ManaMetalMod-Open-API/ManaMetalMod-Open-API-Core
+          ref: main
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: core
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Build with Gradle
+        run: chmod +x ./gradlew && ./gradlew :core:setupCIWorkspace build --no-daemon
