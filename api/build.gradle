@@ -62,11 +62,6 @@ spotless {
 
 sourceCompatibility = targetCompatibility = "1.8"
 
-tasks.withType(Jar).configureEach {
-  compileJava.options.encoding = 'UTF-8'
-  compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
-}
-
 publishing {
   publications {
     jitpack(MavenPublication) {
@@ -85,4 +80,13 @@ publishing {
       }
     }
   }
+}
+
+tasks.withType(GenerateModuleMetadata).configureEach {
+  enabled = false
+}
+
+tasks.withType(Jar).configureEach {
+  compileJava.options.encoding = 'UTF-8'
+  compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
 }
