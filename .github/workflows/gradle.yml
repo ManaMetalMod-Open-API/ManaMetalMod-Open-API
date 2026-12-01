@@ -9,14 +9,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
-      - name: Checkout api repo
+      - name: Checkout API Repo
         uses: actions/checkout@v4
         with:
           path: .
 
-      - name: Checkout core repo
+      - name: Checkout Core Repo
         uses: actions/checkout@v4
         with:
           repository: ManaMetalMod-Open-API/ManaMetalMod-Open-API-Core
@@ -32,3 +32,12 @@ jobs:
 
       - name: Build with Gradle
         run: chmod +x ./gradlew && ./gradlew :core:setupCIWorkspace build --no-daemon
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            core/build/libs/*.jar
+            !core/build/libs/*-plain.jar
+          generate_release_notes: true

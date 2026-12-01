@@ -14,7 +14,6 @@ import net.manametal.oapi.api.api.IRegister;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
@@ -43,11 +42,6 @@ public class MultiObjRegister<R, T> implements IRegister<R, Collection<T>> {
   @Override
   public Collection<Collection<T>> getValues() {
     return Collections.singleton(ImmutableList.copyOf(this.objectTable.values()));
-  }
-
-  @SafeVarargs
-  public final void register(final R r, final @Nonnull T... obj) {
-    this.objectTable.putAll(r, Arrays.asList(obj));
   }
 
   @Override
