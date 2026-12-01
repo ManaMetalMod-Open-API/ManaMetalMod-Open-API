@@ -4,14 +4,14 @@
  * distributed with this file, You can obtain one at
  * https://github.com/non-ai-licenses/non-ai-licenses/blob/main/NON-AI-MPL-2.0/.
  */
-package net.manametal.oapi.api.features.registries;
+package net.manametal.oapi.api.core.registries;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import com.google.common.collect.ImmutableBiMap;
 import com.google.common.collect.ImmutableSet;
-import net.manametal.oapi.api.info.ModLogger;
 import net.manametal.oapi.api.api.IRegister;
+import net.manametal.oapi.api.info.ModLogger;
 import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.CheckForNull;

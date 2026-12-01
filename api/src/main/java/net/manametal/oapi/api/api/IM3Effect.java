@@ -1,5 +1,6 @@
 package net.manametal.oapi.api.api;
 
+import net.manametal.oapi.api.api.impl.IEffectHelper;
 import net.manametal.oapi.api.api.impl.IM3InstanceEffect;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
@@ -13,7 +14,7 @@ import javax.annotation.Nullable;
 public interface IM3Effect {
   /**
    * 药水效果名称。此名称将会影响本地化文件的名称。
-   * <p />
+   * <p/>
    * eg: Name=MyPotionExample, Unlocal Key=potion.mana.MyPotionExample
    */
   @Nonnull
@@ -22,7 +23,7 @@ public interface IM3Effect {
   /**
    * 药水效果贴图。
    *
-   * @apiNote 由 M3 原生效果的再实现没有此实现，永远返回 null。
+   * @apiNote 由 M3 原生效果的再实现或是通过 {@link  IEffectHelper#getEffectByName }获取的效果没有此实现，永远返回 null。
    * @implNote 如果实现者在此提供了 null 将直接使用 NO_TEXTURE 贴图取代（黑紫）。
    */
   @Nullable

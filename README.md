@@ -1,5 +1,5 @@
 ManaMetalMod Open API (M3OAPI)
-<img align="left" alt="Logo" src="img/icon.png" width="72" height="72">
+<img align="left" alt="Logo" src="img/icon.png" width="100" height="100">
 ---
 ![](https://img.shields.io/badge/Language-Java-orange?logo=CoffeeScript)
 ![](https://img.shields.io/badge/License-(Non--AI)%20MPL%20v2.0-red)

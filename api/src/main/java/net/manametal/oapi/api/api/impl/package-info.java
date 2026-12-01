@@ -5,4 +5,8 @@
  *
  * @see net.manametal.oapi.api.api
  */
+@ImplInternal
 package net.manametal.oapi.api.api.impl;
+
+import net.manametal.oapi.api.api.anno.ImplInternal;
+

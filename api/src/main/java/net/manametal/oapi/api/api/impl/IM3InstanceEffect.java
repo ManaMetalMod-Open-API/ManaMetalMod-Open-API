@@ -1,12 +1,14 @@
 package net.manametal.oapi.api.api.impl;
 
 import net.manametal.oapi.api.api.IM3Effect;
+import net.manametal.oapi.api.api.anno.ImplInternal;
 
 /**
  * @author Amaruq Illaujaq
  * @apiNote 为减少大量修改导致频繁扫描玩家数据，通过此接口修改的数据仅影响数据类。如需更新玩家持有的效果，请使用
  * {@link markDirty } 提交修改请求。请求会在下一个 tick 统一操作。
  */
+@ImplInternal
 public interface IM3InstanceEffect {
   /**
    * 效果类
@@ -30,5 +32,11 @@ public interface IM3InstanceEffect {
   /**
    * 请求将修改后的数据传输到实现层，并更新玩家拥有的效果。
    */
+  // XXX: 可能不是必要的。
   void markDirty();
+
+  /**
+   * 如果需要将效果附加给其他玩家，需要拷贝并创建一个新的持有栈。否则 {@link markDirty} 会影响相同对象。
+   */
+  IM3InstanceEffect copy();
 }

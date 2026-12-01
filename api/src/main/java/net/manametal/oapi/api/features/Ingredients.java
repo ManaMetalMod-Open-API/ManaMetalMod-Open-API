@@ -8,7 +8,6 @@ package net.manametal.oapi.api.features;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
-import net.manametal.oapi.api.core.data.Ingredient;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -25,14 +24,16 @@ import java.util.function.Function;
  * @author Amaruq Illaujaq
  */
 public final class Ingredients {
-  public static final Set<TypeRule> TYPES = ImmutableSet.of(
+  static final Set<TypeRule<?>> TYPES = ImmutableSet.of(
     new TypeRule<>(Item.class, obj -> Collections.singleton(new ItemStack(obj))),
     new TypeRule<>(Block.class, obj -> Collections.singleton(new ItemStack(obj))),
     new TypeRule<>(ItemStack.class, Collections::singleton),
     new TypeRule<>(String.class, obj -> ImmutableList.copyOf(OreDictionary.getOres(obj)))
   );
 
-  @SuppressWarnings("unchecked")
+  private Ingredients() {
+  }
+
   public static Ingredient getIngredient(final Object... objs) {
     final ImmutableSet.Builder<ItemStack> builder = ImmutableSet.builder();
     for (Object obj : objs) {
@@ -46,22 +47,22 @@ public final class Ingredients {
     return Ingredient.create(builder.build());
   }
 
-  private static final class TypeRule<T> {
-    private final Class<T> type;
-    private final Function<T, Collection<ItemStack>> func;
+  static final class TypeRule<T> {
+    final Class<T> type;
+    final Function<T, Collection<ItemStack>> func;
 
-    public TypeRule(final Class<T> type, final Function<T, Collection<ItemStack>> func) {
+    TypeRule(final Class<T> type, final Function<T, Collection<ItemStack>> func) {
       this.type = type;
       this.func = func;
     }
 
-    public boolean isInstanceOf(@Nonnull final Object obj) {
+    boolean isInstanceOf(@Nonnull final Object obj) {
       Objects.requireNonNull(obj);
       return type.isInstance(obj);
     }
 
     @SuppressWarnings("unchecked")
-    public Collection<ItemStack> getItemStack(@Nonnull final Object obj) {
+    Collection<ItemStack> getItemStack(@Nonnull final Object obj) {
       Objects.requireNonNull(obj);
       return this.func.apply((T) obj);
     }

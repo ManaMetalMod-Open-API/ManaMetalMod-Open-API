@@ -7,7 +7,7 @@
 package net.manametal.oapi.api.api;
 
 import com.google.common.collect.ImmutableBiMap;
-import net.manametal.oapi.api.core.events.M3ApiRegisterEvent;
+import net.manametal.oapi.api.core.M3ApiRegisterEvent;
 
 import javax.annotation.Nonnull;
 import java.util.Collection;
@@ -32,8 +32,9 @@ public interface IRegister<ID, T> {
   Collection<T> getValues();
 
   /**
-   * 注册数据。数据的注册通常发生在 {@link M3ApiRegisterEvent.Start} 结束之后。
+   * 注册数据。数据的注册通常发生在 {@link M3ApiRegisterEvent.Start}。
    * 期间可以持续注册或取消注册数据。
+   *
    * @see unregister
    */
   T register(final ID id, @Nonnull final T obj);

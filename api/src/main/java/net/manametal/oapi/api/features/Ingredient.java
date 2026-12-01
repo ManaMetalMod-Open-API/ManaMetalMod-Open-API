@@ -4,10 +4,9 @@
  * distributed with this file, You can obtain one at
  * https://github.com/non-ai-licenses/non-ai-licenses/blob/main/NON-AI-MPL-2.0/.
  */
-package net.manametal.oapi.api.core.data;
+package net.manametal.oapi.api.features;
 
 import com.google.common.collect.ImmutableSet;
-import net.manametal.oapi.api.features.Ingredients;
 import net.minecraft.item.ItemStack;
 
 import java.util.Collection;
