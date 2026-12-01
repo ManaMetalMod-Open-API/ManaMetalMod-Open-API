@@ -39,5 +39,5 @@ jobs:
         with:
           files: |
             core/build/libs/*.jar
-            !core/build/libs/*-plain.jar
           generate_release_notes: true
+          token: ${{ secrets.RELEASE_TOKEN }}
