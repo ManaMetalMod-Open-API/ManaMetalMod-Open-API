@@ -1,0 +1,9 @@
+jdk:
+  - openjdk8
+
+before_install:
+  - chmod +x ./gradlew
+  - ./gradlew :api:setupCIWorkspace
+
+install:
+  - ./gradlew :api:publishToMavenLocal
