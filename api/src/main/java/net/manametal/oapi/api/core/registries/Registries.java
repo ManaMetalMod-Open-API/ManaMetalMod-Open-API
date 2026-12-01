@@ -6,7 +6,9 @@
  */
 package net.manametal.oapi.api.core.registries;
 
+import net.manametal.oapi.api.api.IM3Potion;
 import net.manametal.oapi.api.api.IM3Recipe;
+import net.minecraft.item.ItemStack;
 
 import javax.annotation.CheckForNull;
 
@@ -15,12 +17,14 @@ import javax.annotation.CheckForNull;
  */
 public final class Registries {
 
+  public static final DeferredRegister<IM3Potion> POTION_EFFECTS = new DeferredRegister<>("M3PotionEffect");
 
   public static final class Temp {
     @CheckForNull
     public static Temp INSTANCE = new Temp();
 
-    public final DeferredRegister<IM3Recipe> MANA_CRAFTED_RECIPE = DeferredRegister.create("ManaTableRecipe");
+    public final CollectionRegister<IM3Recipe> MANA_CRAFTED_RECIPE = CollectionRegister.create();
+    public final CollectionRegister<ItemStack> MANA_CRAFTED_REMOVE = CollectionRegister.create();
 
     public void remove() {
       INSTANCE = null;

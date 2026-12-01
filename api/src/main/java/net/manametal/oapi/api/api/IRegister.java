@@ -6,10 +6,11 @@
  */
 package net.manametal.oapi.api.api;
 
-import com.google.common.collect.ImmutableBiMap;
+import com.google.common.collect.ImmutableMap;
 import net.manametal.oapi.api.core.M3ApiRegisterEvent;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.Collection;
 
 /**
@@ -24,7 +25,7 @@ public interface IRegister<ID, T> {
    *
    * @apiNote 此方法供检查与批注册使用。任何时候都应该优先考虑使用方法 {@link find} 与 {@link get}。
    */
-  ImmutableBiMap<ID, T> getRegistry();
+  ImmutableMap<ID, T> getRegistry();
 
   /**
    * 获取全部被注册对象，
@@ -37,20 +38,22 @@ public interface IRegister<ID, T> {
    *
    * @see unregister
    */
-  T register(final ID id, @Nonnull final T obj);
+  T register(@Nonnull final ID id, @Nullable final T obj);
 
   /**
    * 取消注册数据。通常而言不应该主动取消注册数据。这个方法预留给任何与其他同样使用了 M3OAPI 的模组进行兼容性调整或取代。
    */
-  T unregister(final ID id);
+  T unregister(@Nonnull final ID id);
 
   /**
    * 从注册名查询数据。
    */
-  T get(final ID name);
+  @Nullable
+  T get(@Nonnull final ID name);
 
   /**
    * 通过被注册数据反查注册名。
    */
+  @Nullable
   ID find(@Nonnull final T obj);
 }

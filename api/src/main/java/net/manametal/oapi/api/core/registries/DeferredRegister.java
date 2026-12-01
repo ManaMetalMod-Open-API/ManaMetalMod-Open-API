@@ -21,6 +21,8 @@ import java.util.Collection;
 import java.util.Objects;
 
 /**
+ * 常规注册表。
+ *
  * @author Amaruq Illaujaq
  * @see IRegister
  */
@@ -28,7 +30,7 @@ public class DeferredRegister<T> implements IRegister<ResourceLocation, T> {
   protected final BiMap<ResourceLocation, T> objectRegistry = HashBiMap.create();
   protected final String registerName;
 
-  protected DeferredRegister(@Nullable String name) {
+  protected DeferredRegister(@Nullable final String name) {
     this.registerName = Objects.nonNull(name) ? name : "non-named register";
   }
 
@@ -36,7 +38,7 @@ public class DeferredRegister<T> implements IRegister<ResourceLocation, T> {
     return new DeferredRegister<>(null);
   }
 
-  public static <T> DeferredRegister<T> create(@Nullable String name) {
+  public static <T> DeferredRegister<T> create(@Nullable final String name) {
     return new DeferredRegister<>(name);
   }
 
@@ -52,33 +54,40 @@ public class DeferredRegister<T> implements IRegister<ResourceLocation, T> {
 
   @Nonnull
   @Override
-  public T register(ResourceLocation resourceLocation, @Nonnull T obj) {
+  public T register(@Nonnull final ResourceLocation resourceLocation, @Nonnull final T obj) {
+    Objects.requireNonNull(resourceLocation);
     Objects.requireNonNull(obj);
+
     this.objectRegistry.put(resourceLocation, obj);
     return obj;
   }
 
   @CheckForNull
   @Override
-  public T unregister(ResourceLocation resourceLocation) {
+  public T unregister(@Nonnull final ResourceLocation resourceLocation) {
+    Objects.requireNonNull(resourceLocation);
+
     if (!this.objectRegistry.containsKey(resourceLocation)) {
       ModLogger.LOGGER.error(
-        "Can't find the target will unregister: {}, register supplier: {}",
-        resourceLocation.toString(),
-        this.registerName
+        "Can't find the target will unregister: {}",
+        resourceLocation.toString()
       );
+
+      return null;
     }
 
     return this.objectRegistry.remove(resourceLocation);
   }
 
+  @Nullable
   @Override
-  public ResourceLocation find(@Nonnull T obj) {
+  public ResourceLocation find(@Nonnull final T obj) {
     return null;
   }
 
+  @Nullable
   @Override
-  public T get(ResourceLocation name) {
-    return null;
+  public T get(@Nonnull final ResourceLocation name) {
+    return this.objectRegistry.get(name);
   }
 }

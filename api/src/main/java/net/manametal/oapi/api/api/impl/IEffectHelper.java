@@ -1,11 +1,16 @@
+// SPDX-License-Identifier: Non-AI MPL-2.0
+/* This Source Code Form is subject to the terms of the (Non AI)
+ * Mozilla Public License, v. 2.0. If a copy of the MPL was not
+ * distributed with this file, You can obtain one at
+ * https://github.com/non-ai-licenses/non-ai-licenses/blob/main/NON-AI-MPL-2.0/.
+ */
 package net.manametal.oapi.api.api.impl;
 
 import com.google.common.collect.ImmutableList;
-import net.manametal.oapi.api.api.IM3Effect;
+import net.manametal.oapi.api.api.IM3Potion;
 import net.manametal.oapi.api.api.anno.ImplInternal;
 import net.minecraft.entity.player.EntityPlayer;
 
-import javax.annotation.CheckForSigned;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -25,7 +30,7 @@ public interface IEffectHelper {
    * @see net.manametal.oapi.api.core.common.M3Effects
    */
   default void addEffect(@Nonnull final EntityPlayer player,
-                         @Nonnull final IM3Effect effect,
+                         @Nonnull final IM3Potion effect,
                          int duration,
                          int amplifier) {
     final IM3InstanceEffect instanceEffect = this.ofInstanceEffect(effect, duration, amplifier);
@@ -43,7 +48,7 @@ public interface IEffectHelper {
   /**
    * 从玩家删除一个效果。如果玩家拥有效果且成功删除，返回 true。
    */
-  boolean removeEffect(EntityPlayer player, IM3Effect effect);
+  boolean removeEffect(EntityPlayer player, IM3Potion effect);
 
   /**
    * 清空玩家全部效果。
@@ -60,11 +65,11 @@ public interface IEffectHelper {
    * 创建一个 InstanceEffect。
    */
   @Nonnull
-  IM3InstanceEffect ofInstanceEffect(IM3Effect effect, int duration, int amplifier);
+  IM3InstanceEffect ofInstanceEffect(IM3Potion effect, int duration, int amplifier);
 
   /**
    * 从名称查询效果，这将包括其他模组已注册的效果。如果效果不存在，返回 null。
    */
   @Nullable
-  IM3Effect getEffectByName(String name);
+  IM3Potion getEffectByName(String name);
 }

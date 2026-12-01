@@ -37,7 +37,7 @@ public final class Ingredients {
   public static Ingredient getIngredient(final Object... objs) {
     final ImmutableSet.Builder<ItemStack> builder = ImmutableSet.builder();
     for (Object obj : objs) {
-      final Collection<ItemStack> items = (Collection<ItemStack>) TYPES.stream()
+      final Collection<ItemStack> items = TYPES.stream()
         .filter(it -> it.isInstanceOf(obj))
         .findFirst()
         .orElseThrow(ClassCastException::new)

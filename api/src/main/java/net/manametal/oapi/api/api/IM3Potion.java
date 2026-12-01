@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: Non-AI MPL-2.0
+/* This Source Code Form is subject to the terms of the (Non AI)
+ * Mozilla Public License, v. 2.0. If a copy of the MPL was not
+ * distributed with this file, You can obtain one at
+ * https://github.com/non-ai-licenses/non-ai-licenses/blob/main/NON-AI-MPL-2.0/.
+ */
 package net.manametal.oapi.api.api;
 
 import net.manametal.oapi.api.api.impl.IEffectHelper;
@@ -11,7 +17,7 @@ import javax.annotation.Nullable;
 /**
  * @author Amaruq Illaujaq
  */
-public interface IM3Effect {
+public interface IM3Potion {
   /**
    * 药水效果名称。此名称将会影响本地化文件的名称。
    * <p/>
