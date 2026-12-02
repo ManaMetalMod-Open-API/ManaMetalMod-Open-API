@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * 多映射目标注册表，用于注册需集中管理类型数据。
@@ -45,7 +46,7 @@ public class MultiObjRegister<R, T> implements IRegister<R, Collection<T>> {
   }
 
   @Override
-  public Collection<T> register(@Nonnull final R r, final @Nonnull Collection<T> obj) {
+  public Collection<T> register(@Nonnull final R r, final Collection<T> obj) {
     Objects.requireNonNull(r);
     Objects.requireNonNull(obj);
 
@@ -54,7 +55,7 @@ public class MultiObjRegister<R, T> implements IRegister<R, Collection<T>> {
   }
 
   @Override
-  public Collection<T> unregister(@Nonnull R r) {
+  public Collection<T> unregister(@Nonnull final R r) {
     return this.objectTable.removeAll(r);
   }
 
@@ -68,9 +69,10 @@ public class MultiObjRegister<R, T> implements IRegister<R, Collection<T>> {
   @Nullable
   @Override
   public R find(@Nonnull final Collection<T> obj) {
-    return this.objectTable.keySet().stream()
+    final Set<R> keys = this.objectTable.keySet();
+    return keys
+      .stream()
       .filter(it -> this.objectTable.get(it).containsAll(obj))
-      .findFirst()
-      .orElse(null);
+      .findFirst().orElse(null);
   }
 }

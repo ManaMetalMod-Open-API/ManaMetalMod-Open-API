@@ -6,8 +6,8 @@
  */
 package net.manametal.oapi.api.core.common;
 
-import cpw.mods.fml.common.Loader;
 import net.manametal.oapi.api.api.IM3Potion;
+import net.manametal.oapi.api.features.M3Register;
 import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.Nonnull;
@@ -24,7 +24,7 @@ public class M3Potion implements IM3Potion {
     this.name = name;
     this.resourceLocation = icon.contains(":")
       ? new ResourceLocation(icon)
-      : new ResourceLocation(Loader.instance().activeModContainer().getModId(), icon);
+      : new ResourceLocation(M3Register.getModID(), icon);
   }
 
   @Nonnull

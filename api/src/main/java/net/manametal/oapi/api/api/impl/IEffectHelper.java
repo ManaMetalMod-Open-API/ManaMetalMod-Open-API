@@ -31,8 +31,8 @@ public interface IEffectHelper {
    */
   default void addEffect(@Nonnull final EntityPlayer player,
                          @Nonnull final IM3Potion effect,
-                         int duration,
-                         int amplifier) {
+                         final int duration,
+                         final int amplifier) {
     final IM3InstanceEffect instanceEffect = this.ofInstanceEffect(effect, duration, amplifier);
     addEffect(player, instanceEffect);
   }
@@ -44,6 +44,15 @@ public interface IEffectHelper {
    * @param effect IM3InstanceEffect 效果，通过 {@link ofInstanceEffect} 或 {@link getEffects} 获取其实例器。
    */
   void addEffect(EntityPlayer player, IM3InstanceEffect effect);
+
+  /**
+   * 检查玩家是否持有效果。
+   */
+  boolean isEffectApply(EntityPlayer player, IM3Potion effect);
+
+  default boolean isEffectApply(final EntityPlayer player, final IM3InstanceEffect effect) {
+    return this.isEffectApply(player, effect.getEffect());
+  }
 
   /**
    * 从玩家删除一个效果。如果玩家拥有效果且成功删除，返回 true。

@@ -40,6 +40,6 @@ public interface IM3Potion {
    *
    * @apiNote 此方法为实现可选项，可能为空方法体，由实现层请求处理。
    */
-  default void tick(EntityPlayer pPlayer, IM3InstanceEffect pEffect) {
+  default void tick(final EntityPlayer pPlayer, final IM3InstanceEffect pEffect) {
   }
 }

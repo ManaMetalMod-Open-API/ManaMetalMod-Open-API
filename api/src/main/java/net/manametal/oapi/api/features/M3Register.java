@@ -6,6 +6,8 @@
  */
 package net.manametal.oapi.api.features;
 
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModContainer;
 import net.manametal.oapi.api.api.IM3Potion;
 import net.manametal.oapi.api.core.registries.Registries;
 import net.minecraft.util.ResourceLocation;
@@ -26,5 +28,10 @@ public final class M3Register {
     final ResourceLocation registerName =
       new ResourceLocation(potion.getIcon().getResourceDomain(), potion.getName());
     return Registries.POTION_EFFECTS.register(registerName, potion);
+  }
+
+  public static String getModID() {
+    final ModContainer container = Loader.instance().activeModContainer();
+    return container.getModId();
   }
 }

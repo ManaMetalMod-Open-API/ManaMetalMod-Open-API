@@ -6,12 +6,15 @@
  */
 package net.manametal.oapi.api.features;
 
+import com.google.common.annotations.Beta;
 import net.manametal.oapi.api.api.anno.ImplProxy;
 import net.manametal.oapi.api.api.impl.IEffectHelper;
+
 
 /**
  * @author Amaruq Illaujaq
  */
+@Beta
 public final class M3DataBridge {
   @ImplProxy
   public static IEffectHelper EFFECT_HELPER = null;

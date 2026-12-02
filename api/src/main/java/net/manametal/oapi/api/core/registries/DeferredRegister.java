@@ -54,7 +54,7 @@ public class DeferredRegister<T> implements IRegister<ResourceLocation, T> {
 
   @Nonnull
   @Override
-  public T register(@Nonnull final ResourceLocation resourceLocation, @Nonnull final T obj) {
+  public T register(@Nonnull final ResourceLocation resourceLocation, final T obj) {
     Objects.requireNonNull(resourceLocation);
     Objects.requireNonNull(obj);
 

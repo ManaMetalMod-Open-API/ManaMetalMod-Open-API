@@ -8,7 +8,8 @@ ManaMetalMod Open API (M3OAPI)
 
 ## 项目
 
-ManaMetalMod Open API（M3 OpenAPI，M3OAPI）是一个受 MamaMetalMod 官方支持的项目。此项目立项的目的是为能够使得开发者们通过分离式 API 来减少对 ManaMetalMod 原始 Jar 的访问。
+ManaMetalMod Open API（M3 OpenAPI，M3OAPI）是一个受 MamaMetalMod 官方支持的项目。此项目立项的目的是为能够使得开发者们通过分离式
+API 来减少对 ManaMetalMod 原始 Jar 的访问。
 
 ## 包结构
 

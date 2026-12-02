@@ -19,7 +19,7 @@ public class M3ApiRegisterEvent extends Event {
    * 此事件期间将允许开发者注册数据到 M3，窗口期间，全部带有
    * {@link net.manametal.oapi.api.api.anno.ImplProxy @ImplProxy } 注解的字段
    * 将会由实现层提供实例对象。
-   * <p />
+   * <p/>
    * 这个事件没有结果。
    */
   public static class Start extends M3ApiRegisterEvent {
@@ -29,7 +29,7 @@ public class M3ApiRegisterEvent extends Event {
    * 此事件仅用于通知注册窗口即将关闭 ，任何需要与其他采用 M3OAPI 的模组进行兼容性调整的内容可放置于此事件
    * 下。此事件发生时还未将数据推送至 M3 API。<br />
    * 此事件生命周期结束后，全部临时注册器将会被销毁。
-   * <p />
+   * <p/>
    * 这个事件没有结果。
    *
    * @see Registries.Temp

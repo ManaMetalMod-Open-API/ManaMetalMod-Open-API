@@ -6,6 +6,7 @@
  */
 package net.manametal.oapi.api.core.registries;
 
+import com.google.common.annotations.Beta;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
@@ -21,6 +22,7 @@ import java.util.Collection;
  *
  * @author Amaruq Illaujaq
  */
+@Beta
 public class CollectionRegister<T> implements IRegister<T, T> {
   private final ArrayList<T> objectRegistry = Lists.newArrayList();
 

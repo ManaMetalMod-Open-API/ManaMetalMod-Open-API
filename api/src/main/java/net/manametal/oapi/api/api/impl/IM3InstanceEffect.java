@@ -8,6 +8,9 @@ package net.manametal.oapi.api.api.impl;
 
 import net.manametal.oapi.api.api.IM3Potion;
 import net.manametal.oapi.api.api.anno.ImplInternal;
+import net.minecraft.entity.player.EntityPlayer;
+
+import javax.annotation.Nonnull;
 
 /**
  * @author Amaruq Illaujaq
@@ -19,6 +22,7 @@ public interface IM3InstanceEffect {
   /**
    * 效果类
    */
+  @Nonnull
   IM3Potion getEffect();
 
   /**
@@ -39,10 +43,11 @@ public interface IM3InstanceEffect {
    * 请求将修改后的数据传输到实现层，并更新玩家拥有的效果。
    */
   // XXX: 可能不是必要的。
-  void markDirty();
+  void markDirty(final EntityPlayer player);
 
   /**
    * 如果需要将效果附加给其他玩家，需要拷贝并创建一个新的持有栈。否则 {@link markDirty} 会影响相同对象。
    */
+  @Nonnull
   IM3InstanceEffect copy();
 }
