@@ -15,7 +15,7 @@ import java.util.Collection;
  * @author Amaruq Illaujaq
  */
 public final class Ingredient {
-  public ImmutableSet<ItemStack> items;
+  public final ImmutableSet<ItemStack> items;
 
   private Ingredient(final ItemStack... items) {
     this.items = ImmutableSet.copyOf(items);
