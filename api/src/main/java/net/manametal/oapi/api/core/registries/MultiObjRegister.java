@@ -45,6 +45,14 @@ public class MultiObjRegister<R, T> implements IRegister<R, Collection<T>> {
     return Collections.singleton(ImmutableList.copyOf(this.objectTable.values()));
   }
 
+  @SafeVarargs
+  public final void register(@Nonnull final R r, final T... obj) {
+    Objects.requireNonNull(r);
+    Objects.requireNonNull(obj);
+
+    this.objectTable.putAll(r, ImmutableList.copyOf(obj));
+  }
+
   @Override
   public Collection<T> register(@Nonnull final R r, final Collection<T> obj) {
     Objects.requireNonNull(r);

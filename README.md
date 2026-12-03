@@ -1,5 +1,5 @@
 ManaMetalMod Open API (M3OAPI)
-<img align="left" alt="Logo" src="img/icon.png" width="100" height="100">
+<img align="left" alt="Logo" src="img/icon.png" width="128" height="128">
 ---
 [![](https://img.shields.io/badge/Java-8-orange?logo=CoffeeScript)](https://adoptium.net/zh-CN/temurin/releases?version=8)
 [![](https://img.shields.io/badge/License-(Non--AI)%20MPL%20v2.0-red)](./LICENSE.txt)
@@ -20,6 +20,10 @@ M3OAPI 分为两个项目包，而开发者们能给接触到的为 API 包。
 中间层除了会提供魔术工厂外，也会为开发者重新实现 M3 中的特殊数据，例如 M3 重新实现的 PotionEffect。  
 非必要情况下，请开发者善用 GameRegistry 取得 M3 注册的常规资料。OAPI 不会完全重新照写 M3 常规资料。
 
+### 运行过程图
+
+![](./img/运行时关联图.png)
+
 ## 项目贡献
 
 贡献文档施工中。  
@@ -37,8 +41,27 @@ M3OAPI 分为两个项目包，而开发者们能给接触到的为 API 包。
 
 ## 使用 API
 
-使用文档施工中。
+```groovy
+repositories {
+	maven { url "https://www.jitpack.io" }
+}
 
+dependencies {
+  compileOnly("com.github.ManaMetalMod-Open-API:ManaMetalMod-Open-API:v0.0.0")
+  
+  // 可选：放置 OAPI Core，ManaMetalMod 与 Muya，runtimeOnly 即可
+  // runtimeOnly("")
+}
+```
 
+## 计划中支持
 
+- [x] 客制化 M3 效果
+- [ ] 客制化 M3 饰品
+- [ ] 客制化 M3 NPC 商店的增加与删除
+- [ ] 客制化 M3 NPC 商店类型的增加与删除
+- [ ] 工作台合成表的增加与删除
+- [ ] M3 标签系统的增加与删除
+- [ ] 地下城战利品
+- [ ] Pineapple Tag 兼容
 
