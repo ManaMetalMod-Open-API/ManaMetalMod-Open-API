@@ -21,4 +21,7 @@ public interface IAbilityStateModifier {
    * @return 任意原因导致本次请求无法处理则返回 false。
    */
   boolean addModifierSupplier(EntityPlayer player, ResourceLocation unique, Collection<AbilityType> types);
+
+// TODO change and remove, and temp modifier.
+// TODO get modifier keys and temp keys.
 }
