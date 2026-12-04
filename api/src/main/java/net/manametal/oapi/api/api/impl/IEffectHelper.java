@@ -47,6 +47,9 @@ public interface IEffectHelper {
 
   /**
    * 检查玩家是否持有效果。
+   *
+   * @param player 目标玩家，通常需要提交 EntityPlayerMP（逻辑服务端玩家）。
+   * @param effect IM3Effect 效果，可通过 {@link getEffectByName} 查询一个效果。
    */
   boolean isEffectApply(EntityPlayer player, IM3Potion effect);
 
@@ -56,28 +59,41 @@ public interface IEffectHelper {
 
   /**
    * 从玩家删除一个效果。如果玩家拥有效果且成功删除，返回 true。
+   *
+   * @param player 目标玩家，通常需要提交 EntityPlayerMP（逻辑服务端玩家）。
+   * @param effect IM3Effect 效果，可通过 {@link getEffectByName} 查询一个效果。
    */
   boolean removeEffect(EntityPlayer player, IM3Potion effect);
 
   /**
    * 清空玩家全部效果。
+   *
+   * @param player 目标玩家，通常需要提交 EntityPlayerMP（逻辑服务端玩家）。
    */
   void removeAllEffect(EntityPlayer player);
 
   /**
    * 获取玩家全部效果。如果玩家没有效果，返回空列表。
+   *
+   * @param player 目标玩家，通常需要提交 EntityPlayerMP（逻辑服务端玩家）。
    */
   @Nonnull
   ImmutableList<IM3InstanceEffect> getEffects(EntityPlayer player);
 
   /**
    * 创建一个 InstanceEffect。
+   *
+   * @param effect    IM3Effect 效果，可通过 {@link getEffectByName} 查询一个效果。
+   * @param duration  效果持续时长，以 tick 为单位。
+   * @param amplifier 效果生效等级，从 0 计数为 1 级。
    */
   @Nonnull
   IM3InstanceEffect ofInstanceEffect(IM3Potion effect, int duration, int amplifier);
 
   /**
    * 从名称查询效果，这将包括其他模组已注册的效果。如果效果不存在，返回 null。
+   *
+   * @apiNote 此名称不是注册名，请使用效果原始名称，参见：{@link IM3Potion#getName()}
    */
   @Nullable
   IM3Potion getEffectByName(String name);

@@ -7,21 +7,76 @@ import net.minecraft.util.ResourceLocation;
 
 import java.util.Collection;
 
+import com.google.common.annotations.Beta;
+
 /**
+ * 属性修改器提交的修改是临时的，它会在玩家退出游戏的时候被清空。如需持久持有，请使用 <未完成>。参见：<未完成>。
  * @author Amaruq Illaujaq
+ * @see NotInstance
  */
 @ImplInternal
+@Beta
 public interface IAbilityStateModifier {
   /**
-   * 提交一份属性修改清单。
+   * 提交并立刻生效能力修改器。当存在已生效的修改器时，不会由新的覆盖旧的。
    *
    * @param player 受影响玩家，不可为 {@link net.minecraftforge.common.util.FakePlayer FakePlayer}。
-   * @param unique 唯一标记名称，如果状态机已存在此标记，则不会提交修改清单。
+   * @param unique 唯一标记名称。
    * @param types  目标清单，不可为空，状态机会被提交其副本而非源对象。
    * @return 任意原因导致本次请求无法处理则返回 false。
+   * @apiNote 此 API 方法通常是安全的，可实时调用的。如果需要强替换，请改用 {@link applyModifierForce}
    */
-  boolean addModifierSupplier(EntityPlayer player, ResourceLocation unique, Collection<AbilityType> types);
+  boolean applyModifier(EntityPlayer player, ResourceLocation unique, Collection<AbilityType> types);
 
-// TODO change and remove, and temp modifier.
-// TODO get modifier keys and temp keys.
+  /**
+   * 移除指定的已生效能力修改器。
+   *
+   * @param player 受影响玩家，不可为 {@link net.minecraftforge.common.util.FakePlayer FakePlayer}。
+   * @param unique 唯一标记名称。
+   * @return 效果不存在则返回 false。
+   */
+  boolean removeModifier(EntityPlayer player, ResourceLocation unique);
+
+  /**
+   * 检查目标玩家是否持有目标修改器。
+   *
+   * @param player 受影响玩家，不可为 {@link net.minecraftforge.common.util.FakePlayer FakePlayer}。
+   * @param unique 唯一标记名称。
+   */
+  boolean isModifierApply(EntityPlayer player, ResourceLocation unique);
+
+  /**
+   * 强行生效修改器，此方法会在常规推送失败时删除原始修改器并替换新的。
+   *
+   * @param player 受影响玩家，不可为 {@link net.minecraftforge.common.util.FakePlayer FakePlayer}。
+   * @param unique 唯一标记名称。
+   * @param types  目标清单，不可为空，状态机会被提交其副本而非源对象。
+   */
+  default void applyModifierForce(EntityPlayer player, ResourceLocation unique, Collection<AbilityType> types) {
+    if (this.isModifierApply(player, unique)) {
+      this.removeModifier(player, unique);
+    }
+    this.applyModifier(player, unique, types);
+  }
+
+
+  /** BETA MOTHED **/
+
+  /**
+   * 保存修改器到缓存队列，适用于短期内频繁调取的修改器。如果缓存中已经存在一个修改器，则会覆盖它。<br />
+   * 这不会影响已生效的修改器。<p />
+   * @beta 请不要使用此方法于正式生产环境！
+   *
+   * @param unique 唯一标记名称。
+   * @param types  目标清单，不可为空，状态机会被提交其副本而非源对象。
+   */
+  @Beta
+  Collection<AbilityType> addModifierCache(ResourceLocation unique, Collection<AbilityType> types);
+
+  /**
+   * @param unique
+   * @return
+   */
+  @Beta
+  boolean applyModifierCache(ReosurceLocation unique);
 }
