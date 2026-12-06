@@ -8,6 +8,7 @@ package net.manametal.oapi.api.features;
 
 import com.google.common.annotations.Beta;
 import net.manametal.oapi.api.api.anno.ImplProxy;
+import net.manametal.oapi.api.api.impl.IAbilityStateModifier;
 import net.manametal.oapi.api.api.impl.IEffectHelper;
 
 
@@ -18,6 +19,10 @@ import net.manametal.oapi.api.api.impl.IEffectHelper;
 public final class M3DataBridge {
   @ImplProxy
   public static IEffectHelper EFFECT_HELPER = null;
+
+  @Beta
+  @ImplProxy
+  public static IAbilityStateModifier ABILITY_MODIFIER;
 
 
   private M3DataBridge() {

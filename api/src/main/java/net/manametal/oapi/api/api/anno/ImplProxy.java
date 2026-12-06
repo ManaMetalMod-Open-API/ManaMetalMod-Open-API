@@ -6,11 +6,10 @@
  */
 package net.manametal.oapi.api.api.anno;
 
-import net.manametal.oapi.api.core.M3ApiRegisterEvent;
+import net.manametal.oapi.api.features.event.M3APISetupEvent;
 
-import javax.annotation.Nonnull;
+import javax.annotation.CheckForNull;
 import javax.annotation.meta.TypeQualifierNickname;
-import javax.annotation.meta.When;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Target;
 
@@ -19,10 +18,10 @@ import java.lang.annotation.Target;
  * 带有此注解的字段的接口由 {@link net.manametal.oapi.api.api.impl} 提供。
  *
  * @see net.manametal.oapi.api.api.impl
- * @see M3ApiRegisterEvent
+ * @see M3APISetupEvent
  */
 @Target(ElementType.FIELD)
-@Nonnull(when = When.MAYBE)
+@CheckForNull
 @TypeQualifierNickname
 public @interface ImplProxy {
 }

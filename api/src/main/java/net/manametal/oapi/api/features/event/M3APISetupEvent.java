@@ -4,17 +4,20 @@
  * distributed with this file, You can obtain one at
  * https://github.com/non-ai-licenses/non-ai-licenses/blob/main/NON-AI-MPL-2.0/.
  */
-package net.manametal.oapi.api.core;
+package net.manametal.oapi.api.features.event;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import net.manametal.oapi.api.api.anno.ImplInternal;
 import net.manametal.oapi.api.core.registries.Registries;
 
 /**
+ * M3 API 启动时事件，由 FMLCommonHandler 广播。
  * @author Amaruq Illaujaq
  */
 @ImplInternal
-public class M3ApiRegisterEvent extends Event {
+public class M3APISetupEvent extends Event {
+  private M3APISetupEvent() {}
+
   /**
    * 此事件期间将允许开发者注册数据到 M3，窗口期间，全部带有
    * {@link net.manametal.oapi.api.api.anno.ImplProxy @ImplProxy } 注解的字段
@@ -22,7 +25,7 @@ public class M3ApiRegisterEvent extends Event {
    * <p/>
    * 这个事件没有结果。
    */
-  public static class Start extends M3ApiRegisterEvent {
+  public static final class Start extends M3APISetupEvent {
   }
 
   /**
@@ -34,6 +37,6 @@ public class M3ApiRegisterEvent extends Event {
    *
    * @see Registries.Temp
    */
-  public static class Stop extends M3ApiRegisterEvent {
+  public static final class Stop extends M3APISetupEvent {
   }
 }
