@@ -88,5 +88,5 @@ tasks.withType(GenerateModuleMetadata).configureEach {
 
 tasks.withType(Jar).configureEach {
   compileJava.options.encoding = 'UTF-8'
-  compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:UnstableApiUsage"
+  compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
 }
