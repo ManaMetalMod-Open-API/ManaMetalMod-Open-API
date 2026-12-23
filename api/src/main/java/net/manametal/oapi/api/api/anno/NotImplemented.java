@@ -11,6 +11,8 @@ import com.google.common.annotations.Beta;
 import javax.annotation.Nullable;
 import javax.annotation.meta.TypeQualifierNickname;
 import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
@@ -19,6 +21,7 @@ import java.lang.annotation.Target;
 @Beta
 @Nullable
 @TypeQualifierNickname
+@Retention(RetentionPolicy.SOURCE)
 @Target({ElementType.TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.ANNOTATION_TYPE, ElementType.PACKAGE})
 public @interface NotImplemented {
 }

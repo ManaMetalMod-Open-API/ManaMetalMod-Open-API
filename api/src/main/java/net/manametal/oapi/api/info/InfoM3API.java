@@ -14,5 +14,9 @@ public final class InfoM3API {
   public static final String NAME = "M3OpenAPI";
   public static final String VERSION = "@VERSION@";
   public static final String DEPENDENCIES = "required-after:manametalmod";
-  public static final String[] AUTHOR = {"Amaruq Illaujaq", "Strawberry Dragon", "xueleihan120"};
+  public static final String[] AUTHOR = {
+    "Amaruq Illaujaq",
+    "Strawberry Dragon",
+    "xueleihan120"
+  };
 }

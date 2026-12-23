@@ -12,6 +12,6 @@ import org.apache.logging.log4j.Logger;
 /**
  * @author Amaruq Illaujaq
  */
-public final class ModLogger {
+public final class APILogger {
   public static final Logger LOGGER = LogManager.getLogger("M3OpenAPI");
 }

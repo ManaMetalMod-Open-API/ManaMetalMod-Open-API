@@ -11,6 +11,8 @@ import net.manametal.oapi.api.features.event.M3APISetupEvent;
 import javax.annotation.CheckForNull;
 import javax.annotation.meta.TypeQualifierNickname;
 import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
@@ -23,5 +25,6 @@ import java.lang.annotation.Target;
 @Target(ElementType.FIELD)
 @CheckForNull
 @TypeQualifierNickname
+@Retention(RetentionPolicy.SOURCE)
 public @interface ImplProxy {
 }

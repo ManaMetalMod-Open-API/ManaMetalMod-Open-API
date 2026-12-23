@@ -11,7 +11,7 @@ import com.google.common.collect.HashBiMap;
 import com.google.common.collect.ImmutableBiMap;
 import com.google.common.collect.ImmutableSet;
 import net.manametal.oapi.api.api.IRegister;
-import net.manametal.oapi.api.info.ModLogger;
+import net.manametal.oapi.api.info.APILogger;
 import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.CheckForNull;
@@ -68,7 +68,7 @@ public class DeferredRegister<T> implements IRegister<ResourceLocation, T> {
     Objects.requireNonNull(resourceLocation);
 
     if (!this.objectRegistry.containsKey(resourceLocation)) {
-      ModLogger.LOGGER.error(
+      APILogger.LOGGER.error(
         "Can't find the target will unregister: {}",
         resourceLocation.toString()
       );
