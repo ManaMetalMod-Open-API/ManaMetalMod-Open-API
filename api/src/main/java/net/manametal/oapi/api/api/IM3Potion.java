@@ -35,7 +35,7 @@ public interface IM3Potion {
    *
    * @apiNote 由 M3 原生效果的再实现或是通过 {@link  IEffectHelper#getEffectByName }获取的效果没有此实现，永远返回 null。
    * @implNote 如果实现者在此提供了 null 将直接使用 NO_TEXTURE 贴图取代（黑紫）。
-   *
+   * <p>
    * // FIXME: 黑紫没有生效，此处如果没有贴图则直接跳过渲染。
    */
   @Nullable

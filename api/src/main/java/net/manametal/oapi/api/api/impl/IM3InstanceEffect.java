@@ -42,7 +42,6 @@ public interface IM3InstanceEffect {
   /**
    * 请求将修改后的数据传输到实现层，并更新玩家拥有的效果。
    */
-  // XXX: 可能不是必要的。
   void markDirty(final EntityPlayer player);
 
   /**

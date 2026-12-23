@@ -12,6 +12,7 @@ import net.manametal.oapi.api.core.registries.Registries;
 
 /**
  * M3 API 启动时事件，由 FMLCommonHandler 广播。
+ *
  * @author Amaruq Illaujaq
  */
 @ImplInternal
