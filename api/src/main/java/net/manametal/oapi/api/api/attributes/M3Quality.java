@@ -10,8 +10,6 @@ package net.manametal.oapi.api.api.attributes;
  * @author Amaruq Illaujaq
  */
 public enum M3Quality {
-  UNKNOWN,
-
   JUNK,
   NORMAL,
   RARE,
@@ -31,5 +29,7 @@ public enum M3Quality {
   RESPLENDENT,
   TREASURE,
   ARTIFACT,
-  DRAGON_FATHER
+  DRAGON_FATHER,
+
+  UNKNOWN
 }

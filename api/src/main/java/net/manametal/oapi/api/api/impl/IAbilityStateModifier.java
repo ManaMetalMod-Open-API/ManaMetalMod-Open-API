@@ -10,6 +10,7 @@ import com.google.common.annotations.Beta;
 import net.manametal.oapi.api.api.anno.ImplInternal;
 import net.manametal.oapi.api.api.anno.NotImplemented;
 import net.manametal.oapi.api.api.attributes.AbilityType;
+import net.manametal.oapi.api.common.M3Ability;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
 
@@ -31,7 +32,7 @@ public interface IAbilityStateModifier {
    * @return 任意原因导致本次请求无法处理则返回 false。
    * @apiNote 此 API 方法通常是安全的，可实时调用的。如果需要强替换，请改用 {@link applyModifierForce}
    */
-  boolean applyModifier(EntityPlayer player, ResourceLocation unique, Collection<AbilityType> types);
+  boolean applyModifier(EntityPlayer player, ResourceLocation unique, Collection<M3Ability> types);
 
   /**
    * 移除指定的已生效能力修改器。
@@ -58,7 +59,7 @@ public interface IAbilityStateModifier {
    * @param types  目标清单，不可为空，状态机会被提交其副本而非源对象。
    */
   default void applyModifierForce(final EntityPlayer player, final ResourceLocation unique,
-                                  final Collection<AbilityType> types) {
+                                  final Collection<M3Ability> types) {
     if (this.isModifierApply(player, unique)) {
       this.removeModifier(player, unique);
     }

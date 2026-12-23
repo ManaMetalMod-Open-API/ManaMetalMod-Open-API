@@ -10,6 +10,7 @@ import net.manametal.oapi.api.api.IM3Potion;
 import net.manametal.oapi.api.api.IM3Recipe;
 import net.manametal.oapi.api.api.anno.ImplInternal;
 import net.manametal.oapi.api.api.attributes.M3Quality;
+import net.manametal.oapi.api.features.M3APISetupEvent;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
@@ -25,7 +26,7 @@ public final class Registries {
 
   /**
    * 临时注册器，此处的注册表均为一次性类型。在
-   * {@link net.manametal.oapi.api.features.event.M3APISetupEvent.Stop M3APISetupEvent.Stop} 广播之后会被销毁。
+   * {@link M3APISetupEvent.Stop M3APISetupEvent.Stop} 广播之后会被销毁。
    */
   public static final class Temp {
     @CheckForNull

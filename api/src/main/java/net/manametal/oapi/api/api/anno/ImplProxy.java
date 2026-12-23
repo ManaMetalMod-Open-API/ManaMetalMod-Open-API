@@ -6,7 +6,7 @@
  */
 package net.manametal.oapi.api.api.anno;
 
-import net.manametal.oapi.api.features.event.M3APISetupEvent;
+import net.manametal.oapi.api.features.M3APISetupEvent;
 
 import javax.annotation.CheckForNull;
 import javax.annotation.meta.TypeQualifierNickname;

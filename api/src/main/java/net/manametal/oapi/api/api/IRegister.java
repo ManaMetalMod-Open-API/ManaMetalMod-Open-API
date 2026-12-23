@@ -7,7 +7,7 @@
 package net.manametal.oapi.api.api;
 
 import com.google.common.collect.ImmutableMap;
-import net.manametal.oapi.api.features.event.M3APISetupEvent;
+import net.manametal.oapi.api.features.M3APISetupEvent;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

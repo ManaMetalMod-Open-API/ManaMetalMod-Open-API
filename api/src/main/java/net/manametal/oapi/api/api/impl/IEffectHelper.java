@@ -27,7 +27,6 @@ public interface IEffectHelper {
    * @param duration  效果持续时长，以 tick 为单位。
    * @param amplifier 效果生效等级，从 0 计数为 1 级。
    * @apiNote 与 {@link addEffect(EntityPlayer, IM3InstanceEffect)} 等价。
-   * @see net.manametal.oapi.api.core.common.M3Effects
    */
   default void addEffect(@Nonnull final EntityPlayer player,
                          @Nonnull final IM3Potion effect,
@@ -38,7 +37,7 @@ public interface IEffectHelper {
   }
 
   /**
-   * 为玩家添加一个效果。
+   * 为玩家添加一个效果。如果玩家已经持有一个效果，则会覆盖。
    *
    * @param player 目标玩家，通常需要提交 EntityPlayerMP（逻辑服务端玩家）。
    * @param effect IM3InstanceEffect 效果，通过 {@link ofInstanceEffect} 或 {@link getEffects} 获取其实例器。

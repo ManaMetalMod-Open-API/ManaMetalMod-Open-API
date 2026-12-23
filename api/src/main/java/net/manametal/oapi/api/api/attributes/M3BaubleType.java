@@ -9,18 +9,17 @@ package net.manametal.oapi.api.api.attributes;
 /**
  * @author Amaruq Illaujaq
  */
-// TODO: Rename all.
 public enum M3BaubleType {
   NECKLACE,
   BELT,
   EARRING,
   CLOAK,
   RING,
-  SHOULDER,
-  WRIST,
+  PAULDRONS,
+  BRACER,
   GLOVES,
-  MEDAL,
-  BRACELET,
+  AMULET,
+  Wristband,
   ANKLET,
   HAIRPIN,
   SCARF,
@@ -28,16 +27,16 @@ public enum M3BaubleType {
   SOCK,
   GLASSES,
   BROOCH,
-  SPECIAL,
+  BADGE,
   KITCHEN_KNIFE,
   COOKING_KNIFE,
-  BREWING,
+  BREWING_TOOL,
   MIRROR,
   FORGING,
   NEEDLE,
   PEARL,
   FISHING_ROD,
-  PET_BAUBLE,
+  PET,
   CORE,
   ANTIQUITIES
 }

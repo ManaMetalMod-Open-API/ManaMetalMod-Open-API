@@ -7,9 +7,9 @@
 package net.manametal.oapi.api.api;
 
 import com.google.common.annotations.Beta;
-import net.manametal.oapi.api.api.attributes.AbilityType;
 import net.manametal.oapi.api.api.impl.IEffectHelper;
 import net.manametal.oapi.api.api.impl.IM3InstanceEffect;
+import net.manametal.oapi.api.common.M3Ability;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
 
@@ -59,8 +59,8 @@ public interface IM3Potion {
    * @implNote 如果状态效果不由此方法提供（或不提供），则无需 Override 此方法。
    */
   @Beta
-  default Collection<AbilityType> getAbilityModifier(final EntityPlayer player,
-                                                     final IM3InstanceEffect instanceEffect) {
+  default Collection<M3Ability> getAbilityModifier(final EntityPlayer player,
+                                                   final IM3InstanceEffect instanceEffect) {
     return Collections.emptyList();
   }
 }

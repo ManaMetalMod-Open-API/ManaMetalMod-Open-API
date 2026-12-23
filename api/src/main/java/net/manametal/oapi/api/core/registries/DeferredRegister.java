@@ -11,7 +11,7 @@ import com.google.common.collect.HashBiMap;
 import com.google.common.collect.ImmutableBiMap;
 import com.google.common.collect.ImmutableSet;
 import net.manametal.oapi.api.api.IRegister;
-import net.manametal.oapi.api.info.APILogger;
+import net.manametal.oapi.api.core.info.APILogger;
 import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.CheckForNull;

@@ -45,6 +45,18 @@ jar {
   from file("./LICENSE")
 }
 
+repositories {
+  maven {
+    name "kTT MavenReleases"
+    url "https://maven.kessokuteatime.work/releases"
+  }
+}
+
+dependencies {
+  implementation "club.someoneice.togocup.pineapple_tag:pineapple-tag:1.5.1"
+}
+
+
 spotless {
   java {
     target 'src/main/java/net/manametal/oapi/api/**/*.java'
@@ -88,5 +100,5 @@ tasks.withType(GenerateModuleMetadata).configureEach {
 
 tasks.withType(Jar).configureEach {
   compileJava.options.encoding = 'UTF-8'
-  compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:UnstableApiUsage"
+  compileJava.options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation" << "-Xlint:all"
 }

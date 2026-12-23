@@ -6,6 +6,7 @@
  */
 package net.manametal.oapi.api.features;
 
+import com.google.common.annotations.Beta;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.ModContainer;
 import net.manametal.oapi.api.api.IM3Potion;
@@ -19,8 +20,11 @@ import javax.annotation.Nonnull;
 import java.util.Objects;
 
 /**
+ * 对象注册实用方法，这个使用类不是注册必要的内容，并且可能会在未来的版本被修改。
+ *
  * @author Amaruq Illaujaq
  */
+@Beta
 public final class M3Register {
   private M3Register() {
   }
